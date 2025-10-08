@@ -1,7 +1,5 @@
-from sqlalchemy.orm import Mapped
-from sqlalchemy.orm import mapped_column
-from sqlalchemy import String, Text, Integer, CheckConstraint
-
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import String, Text, Integer, ForeignKey
 from .base import Base
 
 
@@ -14,11 +12,16 @@ class Recipe(Base):
     cooking_time: Mapped[int] = mapped_column(Integer)
     difficulty: Mapped[int] = mapped_column(Integer, default=1)
 
-    # __table_args__ = (
-    #     CheckConstraint(
-    #         "difficulty >= 1 AND difficulty <= 5", name="check_difficulty_range"
-    #     ),
-    # )
+    cuisine_id: Mapped[int] = mapped_column(ForeignKey("cuisines.id"))
+
+    # связи
+    cuisine = relationship("Cuisine", back_populates="recipes")
+    ingredients = relationship(
+        "RecipeIngredient", back_populates="recipe", cascade="all, delete"
+    )
+    allergens = relationship(
+        "RecipeAllergen", back_populates="recipe", cascade="all, delete"
+    )
 
     def __repr__(self):
         return f"Recipe(id={self.id}, title={self.title})"

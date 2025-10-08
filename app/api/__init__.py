@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from config import settings
+from app.config import settings
 
 from .test import router as test_router
 from .posts import router as posts_router

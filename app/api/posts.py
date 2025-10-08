@@ -1,8 +1,8 @@
 from typing import Annotated
 from fastapi import APIRouter, Depends, status, HTTPException
-from models import db_helper, Post
+from app.models import db_helper, Post
 from pydantic import BaseModel
-from config import settings
+from app.config import settings
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
